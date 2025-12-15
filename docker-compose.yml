@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  api-processor:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: diarization-logic-api
+    restart: unless-stopped
+    ports:
+      # Puerto de entrada para tu aplicación de pacientes
+      - "2021:2021"
+    environment:
+      # MAGIA AQUÍ: Usamos el container_name del Proyecto A como host
+      - WHISPER_URL=http://whisper-gpu-core:8000
+    
+    # CONEXIÓN A LA RED COMPARTIDA
+    networks:
+      - ai-network
+
+networks:
+  ai-network:
+    external: true
